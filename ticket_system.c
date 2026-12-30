@@ -2,13 +2,13 @@
 #include<string.h>
 
 int language_choice(char language_name[]);
-int movie_choice(int language, char movie_name[]);
+int movie_choice(int language, char movie_name[], int *movie_price);
 int timing_selection(char show_time[]);
 int snacks_selection(char snacks[], int *snacksquantity, int *snackprice);
 int beverage_selection(char beverage[], int *beverage_quantity, int *beverage_price);
 
 int main(){
-    int language, movie, time, ticketquantity, snack_yn, snack, snack_quantity, snack_price;
+    int language, movie, movie_price, time, ticketquantity, snack_yn, snack, snack_quantity, snack_price;
     int beverage, beverage_yn, beverage_quantity, beverage_price;
     char language_name[100], movie_name[100], show_time[100], snack_choice[100], beverage_choice[100];
 
@@ -18,6 +18,7 @@ int main(){
        ticketquantity = number of tickets
        snack_yn       = choice number of whether you want snack or not
        snack          = choice number of snack 
+       beverage_yn    = choice number of whether you want beverage or not
        beverage       = choice number of beverage */
 
     printf("==========================================================\n");
@@ -40,11 +41,11 @@ int main(){
     printf("Selected Language : %s",language_name);
     printf("\n");
     printf("      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-    movie = movie_choice(language, movie_name);
+    movie = movie_choice(language, movie_name, &movie_price);
     if(movie==0) {
         printf("Invalid Choice !!\n\n");
         while(movie==0) {
-            movie = movie_choice(language, movie_name);
+            movie = movie_choice(language, movie_name, &movie_price);
         }
     }
     printf("Selected Movie : %s",movie_name);
@@ -126,16 +127,16 @@ int language_choice(char language_name[]) {
         return language;
 }
 
-int movie_choice(int language, char movie_name[]) {
+int movie_choice(int language, char movie_name[], int *movie_price) {
     int movie;
      switch (language)
      {
      case 1: printf("Hindi Movie Choices : \n");
              printf("\n");
-             printf("1. Tanhaji Malusare\n");
-             printf("2. Chicchore\n");
-             printf("3. 3 Idiots\n");
-             printf("4. Dangal\n");
+             printf("1. Tanhaji Malusare  - 220 Rs.\n");
+             printf("2. Chicchore         - 200 Rs.\n");
+             printf("3. 3 Idiots          - 230 Rs.\n");
+             printf("4. Dangal            - 210 Rs.\n");
              printf("\n");
              printf("Enter Movie choice : ");
                      scanf("%d",&movie);
@@ -144,22 +145,26 @@ int movie_choice(int language, char movie_name[]) {
             }
             switch(movie){
                 case 1 : strcpy(movie_name,"Tanhaji Malusare");
+                         *movie_price = 220;
                          break;
                 case 2 : strcpy(movie_name,"Chicchore");
+                         *movie_price = 200;
                          break;
                 case 3 : strcpy(movie_name,"3 Idiots");
+                         *movie_price = 230;
                          break;
                 case 4 : strcpy(movie_name,"Dangal");
+                         *movie_price = 210;
                          break;
             }
              break;
      
      case 2: printf("English Movie Choices : \n");
              printf("\n");
-             printf("1. Avengers: Endgame\n");
-             printf("2. Jurassic World\n");
-             printf("3. Spider-Man: No Way Home\n");
-             printf("4. The Lion King\n");
+             printf("1. Avengers: Endgame       - 220 Rs.\n");
+             printf("2. Jurassic World          - 200 Rs.\n");
+             printf("3. Spider-Man: No Way Home - 230 Rs. \n");
+             printf("4. The Lion King           - 210 Rs.\n");
              printf("\n");
              printf("Enter Movie choice : ");
                      scanf("%d",&movie);
@@ -168,22 +173,26 @@ int movie_choice(int language, char movie_name[]) {
             }
             switch(movie){
                 case 1 : strcpy(movie_name,"Avengers-Endgame");
+                         *movie_price = 220;
                          break;
                 case 2 : strcpy(movie_name,"Jurassic World");
+                         *movie_price = 200;
                          break;
                 case 3 : strcpy(movie_name,"Spider-Man - No Way Home");
+                         *movie_price = 230;
                          break;
                 case 4 : strcpy(movie_name,"The Lion King");
+                         *movie_price = 210;
                          break;
             }
              break;
 
      case 3: printf("Marathi Movie Choices : \n");
              printf("\n");
-             printf("1. Hirkani\n");
-             printf("2. Pawankhind\n");
-             printf("3. Baipan Bhari Deva\n");
-             printf("4. Natsamrat\n");
+             printf("1. Hirkani             - 220 Rs.\n");
+             printf("2. Pawankhind          - 200 Rs.\n");
+             printf("3. Baipan Bhari Deva   - 230 Rs.\n");
+             printf("4. Natsamrat           - 210 Rs.\n");
              printf("\n");
              printf("Enter Movie choice : ");
                      scanf("%d",&movie);
@@ -192,22 +201,26 @@ int movie_choice(int language, char movie_name[]) {
             }
             switch(movie){
                 case 1 : strcpy(movie_name,"Hirkani");
+                         *movie_price = 220;
                          break;
                 case 2 : strcpy(movie_name,"Pawankhind");
+                         *movie_price = 200;
                          break;
                 case 3 : strcpy(movie_name,"Baipan Bhari Deva");
+                         *movie_price = 230;
                          break;
                 case 4 : strcpy(movie_name,"Natsamrat");
+                         *movie_price = 210;
                          break;
             }
              break;
 
      case 4: printf("Telugu Movie Choices : \n");
              printf("\n");
-             printf("1. Bahubali\n");
-             printf("2. RRR\n");
-             printf("3. Pushpa\n");
-             printf("4. Hanuman\n");
+             printf("1. Bahubali        - 220 Rs.\n");
+             printf("2. RRR             - 200 Rs.\n");
+             printf("3. Pushpa          - 230 Rs.\n");
+             printf("4. Hanuman         - 210 Rs.\n");
              printf("\n");
              printf("Enter Movie choice : ");
                      scanf("%d",&movie);
@@ -216,12 +229,16 @@ int movie_choice(int language, char movie_name[]) {
             }
             switch(movie){
                 case 1 : strcpy(movie_name,"Bahubali");
+                         *movie_price = 220;
                          break;
                 case 2 : strcpy(movie_name,"RRR");
+                         *movie_price = 200;
                          break;
                 case 3 : strcpy(movie_name,"Pushpa");
+                         *movie_price = 230;
                          break;
                 case 4 : strcpy(movie_name,"Hanuman");
+                         *movie_price = 210;
                          break;
             }
              break;
