@@ -6,10 +6,12 @@ int movie_choice(int language, char movie_name[], int *movie_price);
 int timing_selection(char show_time[]);
 int snacks_selection(char snacks[], int *snacksquantity, int *snackprice);
 int beverage_selection(char beverage[], int *beverage_quantity, int *beverage_price);
+int Final_bill(char movie_name[], char language[], char show_timing[], int ticketquantity, int ticket_price, 
+               char snack[], int snack_quantity, int snack_price, char beverage[], int beverage_quantity, int beverage_price);
 
 int main(){
-    int language, movie, movie_price, time, ticketquantity, snack_yn, snack, snack_quantity, snack_price;
-    int beverage, beverage_yn, beverage_quantity, beverage_price;
+    int language, movie, movie_price, time, ticketquantity, snack_yn, snack, snack_quantity=0, snack_price;
+    int beverage, beverage_yn, beverage_quantity=0, beverage_price;
     char language_name[100], movie_name[100], show_time[100], snack_choice[100], beverage_choice[100];
 
     /* language       = choice number of language
@@ -95,6 +97,8 @@ int main(){
            printf("Selected Beverage : %s",beverage_choice);
            printf("\n");
     }
+    Final_bill(movie_name, language_name, show_time, ticketquantity, movie_price, snack_choice, snack_quantity, 
+                  snack_price, beverage_choice, beverage_quantity, beverage_price);
     return 0;
 }
 
@@ -341,4 +345,51 @@ int beverage_selection(char beverage[], int *beverage_quantity, int *beverage_pr
         return 0;
     }
     return beverages;
+}
+
+int Final_bill(char movie_name[], char language[], char show_timing[], int ticketquantity, int ticket_price, 
+               char snack[], int snack_quantity, int snack_price, char beverage[], int beverage_quantity, int beverage_price) {
+
+    int ticket_total = (ticket_price)*(ticketquantity);
+    int snack_total  = (snack_price)*(snack_quantity);
+    int beverage_total=(beverage_price)*(beverage_quantity);
+    int total = ticket_total + snack_total + beverage_total;
+    printf("==========================================================\n");
+    printf("                  Movie Ticket Bill\n");
+    printf("==========================================================\n");
+    printf("\n");
+    printf("Movie Name         : %s\n",movie_name);
+    printf("Language           : %s\n",language);
+    printf("Show Timing        : %s\n",show_timing);
+    printf("Price per ticket   : %d Rs.\n",ticket_price);
+    printf("No. of Tickets     : %d\n",ticketquantity);
+    printf("Ticket Total       = %d Rs.\n\n",ticket_total);
+    printf("----------------------------------------------------------\n");
+    printf("                Snacks and Beverages\n");
+    printf("----------------------------------------------------------\n");
+    if(snack_quantity>0) {
+    printf("Snacks             : %s\n",snack);
+    printf("Snacks Quantity    : %d\n",snack_quantity);
+    printf("Price per Snack    : %d Rs.\n",snack_price);
+    printf("Snacks Total       = %d Rs.\n\n",snack_total);
+    }
+    if(beverage_quantity>0) {
+    printf("Beverage           : %s\n",beverage);
+    printf("Price per Beverage : %d Rs.\n",beverage_price);
+    printf("Beverage Quantity  : %d\n",beverage_quantity);
+    printf("Beverage Total     = %d Rs.\n\n",beverage_total);
+    }
+    printf("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+    printf("                  Final Bill\n");
+    printf("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+    printf("Ticket Total    : %d Rs.\n",ticket_total);
+    printf("Snacks Total    : %d Rs.\n",snack_total);
+    printf("Beverage Total  : %d Rs.\n\n",beverage_total);
+    printf("----------------------------------------------------------\n");
+    printf("GRAND TOTAl     = %d Rs.\n",total);
+    printf("==========================================================\n");
+    printf("     **** Thank you !! Enjoy your Movie ! ****\n");
+    printf("             >>>> VISIT AGAIN ! >>>>\n");
+    printf("==========================================================\n");
+    return 0;
 }
