@@ -3,10 +3,11 @@
 
 int language_choice(char language_name[]);
 int movie_choice(int language, char movie_name[]);
+int timing_selection(char show_time[]);
 
 int main(){
-    int language, movie;
-    char language_name[100], movie_name[100];
+    int language, movie, time;
+    char language_name[100], movie_name[100], show_time[100];
     printf("==========================================================\n");
     printf("             Movie Ticket Booking System\n");
     printf("==========================================================\n");
@@ -26,7 +27,7 @@ int main(){
     }
     printf("Selected Language : %s",language_name);
     printf("\n");
-    printf("              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+    printf("      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
     movie = movie_choice(language, movie_name);
     if(movie==0) {
         printf("Invalid Choice !!\n\n");
@@ -36,7 +37,16 @@ int main(){
     }
     printf("Selected Movie : %s",movie_name);
     printf("\n");
-    printf("              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+    printf("      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+    time = timing_selection(show_time);
+    if(time==0) {
+        printf("Invalid Choice !!\n\n");
+        while(time==0) {
+            time = timing_selection(show_time);
+        }
+    }
+    printf("Selected Showtiming : %s",show_time);
+    printf("\n\n");
     return 0;
 }
 
@@ -172,4 +182,36 @@ int movie_choice(int language, char movie_name[]) {
      default: break;
      }
      return movie;
+}
+
+int timing_selection(char show_time[]) {
+    int time;
+    printf("Show Timings : \n\n");
+    printf("1. 8:30 am\n");
+    printf("2. 12:00 pm\n");
+    printf("3. 3:30 pm\n");
+    printf("4. 5:45 pm\n");
+    printf("5. 8:15 pm\n");
+    printf("6. 10:00 pm\n\n");
+    printf("Enter Show-timing choice : ");
+    scanf("%d",&time);
+    if(time==1){
+        strcpy(show_time,"8:30 am");
+    }
+    if(time==2){
+        strcpy(show_time,"12:00 pm");
+    }
+    if(time==3){
+        strcpy(show_time,"3:30 pm");
+    }
+    if(time==4){
+        strcpy(show_time,"5:45 pm");
+    }
+    if(time==5){
+        strcpy(show_time,"8:15 pm");
+    }
+    if(time==6){
+        strcpy(show_time,"10:00 pm");
+    }
+    return time;
 }
