@@ -5,17 +5,20 @@ int language_choice(char language_name[]);
 int movie_choice(int language, char movie_name[]);
 int timing_selection(char show_time[]);
 int snacks_selection(char snacks[], int *snacksquantity, int *snackprice);
+int beverage_selection(char beverage[], int *beverage_quantity, int *beverage_price);
 
 int main(){
     int language, movie, time, ticketquantity, snack_yn, snack, snack_quantity, snack_price;
-    char language_name[100], movie_name[100], show_time[100], snack_choice[100];
+    int beverage, beverage_yn, beverage_quantity, beverage_price;
+    char language_name[100], movie_name[100], show_time[100], snack_choice[100], beverage_choice[100];
 
     /* language       = choice number of language
        movie          = chocie number of movie
        time           = choice number of showtime
        ticketquantity = number of tickets
        snack_yn       = choice number of whether you want snack or not
-       snack          = choice number of snack */
+       snack          = choice number of snack 
+       beverage       = choice number of beverage */
 
     printf("==========================================================\n");
     printf("             Movie Ticket Booking System\n");
@@ -49,7 +52,7 @@ int main(){
     printf("      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
     time = timing_selection(show_time);
     if(time==0) {
-        printf("Invalid Choice !!\n\n");
+        printf("Invalid Cho ice !!\n\n");
         while(time==0) {
             time = timing_selection(show_time);
         }
@@ -74,7 +77,22 @@ int main(){
           }
           printf("Selected Snack : %s",snack_choice);
           printf("\n");
-    printf("      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+    }
+    printf("----------------------------------------------------------\n");
+    printf("                    beverage Section \n");
+    printf("----------------------------------------------------------\n");
+    printf("Would you like to order beverage (1.Yes / 2.No) ? ");
+    scanf("%d",&beverage_yn);
+    printf("\n");
+    if(beverage_yn==1) {
+           beverage = beverage_selection(beverage_choice, &beverage_quantity, &beverage_price);
+           if(beverage==0){
+                while(beverage==0){
+                    beverage = beverage_selection(beverage_choice, &beverage_quantity, &beverage_price);
+                }
+           }
+           printf("Selected Beverage : %s",beverage_choice);
+           printf("\n");
     }
     return 0;
 }
@@ -248,9 +266,9 @@ int timing_selection(char show_time[]) {
 int snacks_selection(char snacks[], int *snacksquantity, int *snackprice) {
     int snack;
     printf("Available Snacks options are : \n\n");
-    printf("1. Popcorn         150 Rs.\n");
-    printf("2. French Fries    120 Rs.\n");
-    printf("3. Cold Drink      80 Rs.\n\n");
+    printf("1. Popcorn        - 150 Rs.\n");
+    printf("2. French Fries   - 120 Rs.\n");
+    printf("3. Pizza          - 180 Rs.\n\n");
     printf("Enter the snack choice : ");
     scanf("%d",&snack);
     printf("Enter Quantity : ");
@@ -264,11 +282,46 @@ int snacks_selection(char snacks[], int *snacksquantity, int *snackprice) {
         *snackprice = 120;
     }
     if(snack==3){
-        strcpy(snacks,"Cold Drink");
-        *snackprice = 80;
+        strcpy(snacks,"Pizza");
+        *snackprice = 180;
     }
     if(snack<1 || snack>3) {
         return 0;
     }
     return snack;
+}
+
+int beverage_selection(char beverage[], int *beverage_quantity, int *beverage_price) {
+    /* beverage : string for the name of beverage
+       beverages : choice number of the bevarage */
+    int beverages;
+    printf("Available beverage options are : \n\n");
+    printf("1. Coca-Cola      - Rs. 60\n");
+    printf("2. Pepsi          - Rs. 50\n");
+    printf("3. Sprite         - Rs. 50\n");
+    printf("4. Mineral Water  - Rs. 20\n\n");
+    printf("Enter the beverage choice : ");
+    scanf("%d",&beverages);
+    printf("Enter Quantity : ");
+    scanf("%d",beverage_quantity);
+    if(beverages==1){
+        strcpy(beverage,"Coca-Cola");
+        *beverage_price = 60;
+    }
+    if(beverages==2){
+        strcpy(beverage,"Pepsi");
+        *beverage_price = 50;
+    }
+    if(beverages==3){
+        strcpy(beverage,"Sprite");
+        *beverage_price = 50;
+    }
+    if(beverages==4){
+        strcpy(beverage,"Mineral Water");
+        *beverage_price = 20;
+    }
+    if(beverages<1 || beverages>4) {
+        return 0;
+    }
+    return beverages;
 }
