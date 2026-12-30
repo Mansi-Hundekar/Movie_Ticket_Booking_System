@@ -4,10 +4,19 @@
 int language_choice(char language_name[]);
 int movie_choice(int language, char movie_name[]);
 int timing_selection(char show_time[]);
+int snacks_selection(char snacks[], int *snacksquantity, int *snackprice);
 
 int main(){
-    int language, movie, time;
-    char language_name[100], movie_name[100], show_time[100];
+    int language, movie, time, ticketquantity, snack_yn, snack, snack_quantity, snack_price;
+    char language_name[100], movie_name[100], show_time[100], snack_choice[100];
+
+    /* language       = choice number of language
+       movie          = chocie number of movie
+       time           = choice number of showtime
+       ticketquantity = number of tickets
+       snack_yn       = choice number of whether you want snack or not
+       snack          = choice number of snack */
+
     printf("==========================================================\n");
     printf("             Movie Ticket Booking System\n");
     printf("==========================================================\n");
@@ -46,7 +55,27 @@ int main(){
         }
     }
     printf("Selected Showtiming : %s",show_time);
-    printf("\n\n");
+    printf("\n      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+    printf("Enter number of tickets : ");
+    scanf("%d",&ticketquantity);
+    printf("\n");
+    printf("----------------------------------------------------------\n");
+    printf("                    Snacks Section \n");
+    printf("----------------------------------------------------------\n");
+    printf("Would you like to have snacks (1.Yes / 2.No) ? ");
+    scanf("%d",&snack_yn);
+    printf("\n");
+    if(snack_yn==1){
+          snack = snacks_selection(snack_choice, &snack_quantity, &snack_price);
+          if(snack==0){
+            while(snack==0){
+                snack = snacks_selection(snack_choice, &snack_quantity, &snack_price);
+            }
+          }
+          printf("Selected Snack : %s",snack_choice);
+          printf("\n");
+    printf("      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+    }
     return 0;
 }
 
@@ -214,4 +243,32 @@ int timing_selection(char show_time[]) {
         strcpy(show_time,"10:00 pm");
     }
     return time;
+}
+
+int snacks_selection(char snacks[], int *snacksquantity, int *snackprice) {
+    int snack;
+    printf("Available Snacks options are : \n\n");
+    printf("1. Popcorn         150 Rs.\n");
+    printf("2. French Fries    120 Rs.\n");
+    printf("3. Cold Drink      80 Rs.\n\n");
+    printf("Enter the snack choice : ");
+    scanf("%d",&snack);
+    printf("Enter Quantity : ");
+    scanf("%d",snacksquantity);
+    if(snack==1){
+        strcpy(snacks,"Popcorn");
+        *snackprice = 150;
+    }
+    if(snack==2){
+        strcpy(snacks,"french Fries");
+        *snackprice = 120;
+    }
+    if(snack==3){
+        strcpy(snacks,"Cold Drink");
+        *snackprice = 80;
+    }
+    if(snack<1 || snack>3) {
+        return 0;
+    }
+    return snack;
 }
