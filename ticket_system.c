@@ -2,10 +2,11 @@
 #include<string.h>
 
 int language_choice(char language_name[]);
+int movie_choice(int language, char movie_name[]);
 
 int main(){
-    int language;
-    char language_name[100];
+    int language, movie;
+    char language_name[100], movie_name[100];
     printf("==========================================================\n");
     printf("             Movie Ticket Booking System\n");
     printf("==========================================================\n");
@@ -18,13 +19,24 @@ int main(){
     printf("----------------------------------------------------------\n");
     language = language_choice(language_name);
     if(language==0){
-        printf("Invalid choice\n\n");
+        printf("Invalid choice !!\n\n");
         while(language==0) {
             language = language_choice(language_name);
         }
     }
     printf("Selected Language : %s",language_name);
     printf("\n");
+    printf("              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+    movie = movie_choice(language, movie_name);
+    if(movie==0) {
+        printf("Invalid Choice !!\n\n");
+        while(movie==0) {
+            movie = movie_choice(language, movie_name);
+        }
+    }
+    printf("Selected Movie : %s",movie_name);
+    printf("\n");
+    printf("              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
     return 0;
 }
 
@@ -55,4 +67,109 @@ int language_choice(char language_name[]) {
         strcpy(language_name,"Telugu");
     }
         return language;
+}
+
+int movie_choice(int language, char movie_name[]) {
+    int movie;
+     switch (language)
+     {
+     case 1: printf("Hindi Movie Choices : \n");
+             printf("\n");
+             printf("1. Tanhaji Malusare\n");
+             printf("2. Chicchore\n");
+             printf("3. 3 Idiots\n");
+             printf("4. Dangal\n");
+             printf("\n");
+             printf("Enter Movie choice : ");
+                     scanf("%d",&movie);
+            if(movie<1 || movie>4) {
+            return 0;
+            }
+            switch(movie){
+                case 1 : strcpy(movie_name,"Tanhaji Malusare");
+                         break;
+                case 2 : strcpy(movie_name,"Chicchore");
+                         break;
+                case 3 : strcpy(movie_name,"3 Idiots");
+                         break;
+                case 4 : strcpy(movie_name,"Dangal");
+                         break;
+            }
+             break;
+     
+     case 2: printf("English Movie Choices : \n");
+             printf("\n");
+             printf("1. Avengers: Endgame\n");
+             printf("2. Jurassic World\n");
+             printf("3. Spider-Man: No Way Home\n");
+             printf("4. The Lion King\n");
+             printf("\n");
+             printf("Enter Movie choice : ");
+                     scanf("%d",&movie);
+            if(movie<1 || movie>4) {
+            return 0;
+            }
+            switch(movie){
+                case 1 : strcpy(movie_name,"Avengers-Endgame");
+                         break;
+                case 2 : strcpy(movie_name,"Jurassic World");
+                         break;
+                case 3 : strcpy(movie_name,"Spider-Man - No Way Home");
+                         break;
+                case 4 : strcpy(movie_name,"The Lion King");
+                         break;
+            }
+             break;
+
+     case 3: printf("Marathi Movie Choices : \n");
+             printf("\n");
+             printf("1. Hirkani\n");
+             printf("2. Pawankhind\n");
+             printf("3. Baipan Bhari Deva\n");
+             printf("4. Natsamrat\n");
+             printf("\n");
+             printf("Enter Movie choice : ");
+                     scanf("%d",&movie);
+            if(movie<1 || movie>4) {
+            return 0;
+            }
+            switch(movie){
+                case 1 : strcpy(movie_name,"Hirkani");
+                         break;
+                case 2 : strcpy(movie_name,"Pawankhind");
+                         break;
+                case 3 : strcpy(movie_name,"Baipan Bhari Deva");
+                         break;
+                case 4 : strcpy(movie_name,"Natsamrat");
+                         break;
+            }
+             break;
+
+     case 4: printf("Telugu Movie Choices : \n");
+             printf("\n");
+             printf("1. Bahubali\n");
+             printf("2. RRR\n");
+             printf("3. Pushpa\n");
+             printf("4. Hanuman\n");
+             printf("\n");
+             printf("Enter Movie choice : ");
+                     scanf("%d",&movie);
+            if(movie<1 || movie>4) {
+            return 0;
+            }
+            switch(movie){
+                case 1 : strcpy(movie_name,"Bahubali");
+                         break;
+                case 2 : strcpy(movie_name,"RRR");
+                         break;
+                case 3 : strcpy(movie_name,"Pushpa");
+                         break;
+                case 4 : strcpy(movie_name,"Hanuman");
+                         break;
+            }
+             break;
+
+     default: break;
+     }
+     return movie;
 }
