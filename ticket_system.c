@@ -10,8 +10,8 @@ int Final_bill(char movie_name[], char language[], char show_timing[], int ticke
                char snack[], int snack_quantity, int snack_price, char beverage[], int beverage_quantity, int beverage_price);
 
 int main(){
-    int language, movie, movie_price, time, ticketquantity, snack_yn, snack, snack_quantity=0, snack_price;
-    int beverage, beverage_yn, beverage_quantity=0, beverage_price;
+    int language, movie, movie_price, time, ticketquantity, snack_yn, snack, snack_quantity=0, snack_price=0;
+    int beverage, beverage_yn, beverage_quantity=0, beverage_price=0;
     char language_name[100], movie_name[100], show_time[100], snack_choice[100], beverage_choice[100];
 
     /* language       = choice number of language
@@ -280,6 +280,9 @@ int timing_selection(char show_time[]) {
     }
     if(time==6){
         strcpy(show_time,"10:00 pm");
+    }
+    if(time<1 || time>6) {
+        return 0;
     }
     return time;
 }
